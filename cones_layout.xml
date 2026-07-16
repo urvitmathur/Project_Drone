@@ -1,0 +1,201 @@
+<?xml version="1.0"?>
+
+<mujoco model="RollingCourse">
+
+    <worldbody>
+
+        <!-- ================================================= -->
+        <!-- START MARKER -->
+        <!-- ================================================= -->
+
+        <body name="start_marker" pos="-0.5 0 0">
+
+            <geom
+                type="cylinder"
+                size="0.10 0.01"
+                rgba="0 0.8 0 1"
+                contype="0"
+                conaffinity="0"/>
+
+        </body>
+
+        <!-- ================================================= -->
+        <!-- GOAL MARKER -->
+        <!-- ================================================= -->
+
+        <body name="goal_marker" pos="7.2 0 0">
+
+            <geom
+                type="cylinder"
+                size="0.10 0.01"
+                rgba="1 0 0 1"
+                contype="0"
+                conaffinity="0"/>
+
+        </body>
+
+        <!-- ================================================= -->
+        <!-- OUTER LEFT ROW -->
+        <!-- ================================================= -->
+
+        <body pos="0.0  1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="1.0  1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="2.0  1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="3.0  1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="4.0  1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="5.0  1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="6.0  1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="7.0  1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <!-- ================================================= -->
+        <!-- OUTER RIGHT ROW -->
+        <!-- ================================================= -->
+
+        <body pos="0.0 -1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="1.0 -1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="2.0 -1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="3.0 -1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="4.0 -1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="5.0 -1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="6.0 -1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="7.0 -1.55 0">
+            <geom type="cylinder"
+                  size="0.07 0.18"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <!-- ================================================= -->
+        <!-- SLALOM CONES -->
+        <!-- ================================================= -->
+
+        <body pos="0.8  0.70 0">
+            <geom type="cylinder"
+                  size="0.08 0.20"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="1.5 -0.70 0">
+            <geom type="cylinder"
+                  size="0.08 0.20"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="2.2 0.70 0">
+            <geom type="cylinder"
+                  size="0.08 0.20"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="2.9 -0.70 0">
+            <geom type="cylinder"
+                  size="0.08 0.20"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="3.6 0.70 0">
+            <geom type="cylinder"
+                  size="0.08 0.20"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="4.3 -0.70 0">
+            <geom type="cylinder"
+                  size="0.08 0.20"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="5.0 0.70 0">
+            <geom type="cylinder"
+                  size="0.08 0.20"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="5.7 -0.70 0">
+            <geom type="cylinder"
+                  size="0.08 0.20"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+        <body pos="6.4 0.70 0">
+            <geom type="cylinder"
+                  size="0.08 0.20"
+                  rgba="1 .45 0 1"/>
+        </body>
+
+    </worldbody>
+
+</mujoco>

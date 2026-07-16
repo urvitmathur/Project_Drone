@@ -1,0 +1,247 @@
+<mujoco>
+
+    <!-- ========================================================== -->
+    <!-- Skydio X2 Payload Body for CAROLLINE                       -->
+    <!-- ========================================================== -->
+
+    <compiler autolimits="true" assetdir="assets"/>
+
+    <default>
+
+        <default class="x2">
+
+            <geom mass="0"/>
+
+            <motor ctrlrange="-13 13"/>
+
+            <mesh scale="0.01 0.01 0.01"/>
+
+            <default class="visual">
+                <geom
+                    type="mesh"
+                    group="2"
+                    contype="0"
+                    conaffinity="0"/>
+            </default>
+
+            <default class="collision">
+                <geom
+                    type="box"
+                    group="3"/>
+
+                <default class="rotor">
+                    <geom
+                        type="ellipsoid"
+                        size=".13 .13 .01"/>
+                </default>
+
+            </default>
+
+            <site group="5"/>
+
+        </default>
+
+    </default>
+
+
+    <!-- ========================================================== -->
+    <!-- Assets                                                     -->
+    <!-- ========================================================== -->
+
+    <asset>
+
+        <texture
+            name="x2_texture"
+            type="2d"
+            file="X2_lowpoly_texture_SpinningProps_1024.png"/>
+
+        <material
+            name="x2_body"
+            texture="x2_texture"/>
+
+        <material
+            name="invisible"
+            rgba="0 0 0 0"/>
+
+        <mesh
+            name="X2_lowpoly"
+            class="x2"
+            file="X2_lowpoly.obj"/>
+
+    </asset>
+
+
+
+    <!-- ========================================================== -->
+    <!-- Drone Body                                                 -->
+    <!-- ========================================================== -->
+
+    <worldbody>
+
+        <body
+            name="x2"
+            pos="0 0 0"
+            childclass="x2">
+
+
+            <!-- IMU -->
+
+            <site
+                name="imu"
+                pos="0 0 .02"/>
+
+
+            <!-- Visual -->
+
+            <geom
+                class="visual"
+                mesh="X2_lowpoly"
+                material="x2_body"
+                quat="0 0 1 1"/>
+
+
+            <!-- Collision -->
+
+            <geom
+                class="collision"
+                size=".06 .027 .02"
+                pos=".04 0 .02"/>
+
+            <geom
+                class="collision"
+                size=".06 .027 .02"
+                pos=".04 0 .06"/>
+
+            <geom
+                class="collision"
+                size=".05 .027 .02"
+                pos="-.07 0 .065"/>
+
+            <geom
+                class="collision"
+                size=".023 .017 .01"
+                pos="-.137 .008 .065"
+                quat="1 0 0 1"/>
+
+
+
+            <!-- Rotor inertias -->
+
+            <geom
+                name="rotor1"
+                class="rotor"
+                pos="-.14 -.18 .05"
+                mass=".25"/>
+
+            <geom
+                name="rotor2"
+                class="rotor"
+                pos="-.14  .18 .05"
+                mass=".25"/>
+
+            <geom
+                name="rotor3"
+                class="rotor"
+                pos=".14  .18 .08"
+                mass=".25"/>
+
+            <geom
+                name="rotor4"
+                class="rotor"
+                pos=".14 -.18 .08"
+                mass=".25"/>
+
+
+
+            <!-- Approximate body inertia -->
+
+            <geom
+                type="ellipsoid"
+                class="visual"
+                material="invisible"
+                size=".16 .04 .02"
+                pos="0 0 .02"
+                mass=".325"/>
+
+
+
+            <!-- Motor sites -->
+
+            <site
+                name="thrust1"
+                pos="-.14 -.18 .05"/>
+
+            <site
+                name="thrust2"
+                pos="-.14  .18 .05"/>
+
+            <site
+                name="thrust3"
+                pos=".14  .18 .08"/>
+
+            <site
+                name="thrust4"
+                pos=".14 -.18 .08"/>
+
+        </body>
+
+    </worldbody>
+
+
+
+    <!-- ========================================================== -->
+    <!-- Actuators                                                  -->
+    <!-- ========================================================== -->
+
+    <actuator>
+
+        <motor
+            name="thrust1"
+            class="x2"
+            site="thrust1"
+            gear="0 0 1 0 0 0.0201"/>
+
+        <motor
+            name="thrust2"
+            class="x2"
+            site="thrust2"
+            gear="0 0 1 0 0 -0.0201"/>
+
+        <motor
+            name="thrust3"
+            class="x2"
+            site="thrust3"
+            gear="0 0 1 0 0 0.0201"/>
+
+        <motor
+            name="thrust4"
+            class="x2"
+            site="thrust4"
+            gear="0 0 1 0 0 -0.0201"/>
+
+    </actuator>
+
+
+
+    <!-- ========================================================== -->
+    <!-- Sensors                                                    -->
+    <!-- ========================================================== -->
+
+    <sensor>
+
+        <gyro
+            name="body_gyro"
+            site="imu"/>
+
+        <accelerometer
+            name="body_linacc"
+            site="imu"/>
+
+        <framequat
+            name="body_quat"
+            objtype="site"
+            objname="imu"/>
+
+    </sensor>
+
+</mujoco>

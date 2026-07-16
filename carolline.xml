@@ -1,0 +1,43 @@
+<mujoco model="CAROLLINE">
+
+    <compiler angle="radian"/>
+
+    <!-- Assets -->
+    <include file="x2_body.xml"/>
+
+    <worldbody>
+
+        <body name="carolline" pos="0 0 0.25">
+
+            <!-- Only freejoint in entire robot -->
+            <freejoint/>
+
+            <!-- ========================= -->
+            <!-- Cage -->
+            <!-- ========================= -->
+
+            <geom
+                name="cage"
+                type="sphere"
+                size="0.20"
+                mass="0.25"
+                rgba="0.95 0.8 0.1 0.20"
+                friction="1.0 0.01 0.001"/>
+
+            <!-- ========================= -->
+            <!-- Drone -->
+            <!-- ========================= -->
+
+            <body
+                name="x2_mount"
+                pos="0 0 0">
+
+                <include file="x2_body.xml"/>
+
+            </body>
+
+        </body>
+
+    </worldbody>
+
+</mujoco>
